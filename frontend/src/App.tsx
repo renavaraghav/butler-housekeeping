@@ -113,14 +113,12 @@ export default function App() {
   const start = useCallback(async () => {
     setBoot(true);
     setBootError("");
+    const demo = location.pathname.replace(/\/$/, "") === "/demo";
     try {
-      if (location.pathname.replace(/\/$/, "") === "/demo") {
-        await api("/auth/demo", {});
-        history.replaceState({}, "", "/#home");
-      }
+      if (demo) await api("/auth/demo", {});
       await refresh();
     } catch (e) {
-      if (!(e instanceof ApiError && e.status === 401))
+      if (demo || !(e instanceof ApiError && e.status === 401))
         setBootError(errorText(e));
     } finally {
       setBoot(false);
@@ -422,10 +420,10 @@ export default function App() {
   if (!data)
     return (
       <Login
-        enter={(workspace) => {
+        enter={(workspace, demo) => {
           setData(workspace);
           setPage("Home");
-          history.replaceState({}, "", "/#home");
+          history.replaceState({}, "", demo ? "/demo#home" : "/login#home");
         }}
       />
     );
@@ -1216,7 +1214,7 @@ export default function App() {
                     setFlash(null);
                     setLastMessage(null);
                     setGuestText("");
-                    history.replaceState({}, "", "/");
+                    history.replaceState({}, "", "/login");
                   })
                 }
               >

@@ -539,6 +539,21 @@ async function main() {
   await mobile
     .getByRole("button", { name: "Room 101 · Ready", exact: true })
     .waitFor();
+  assert.equal(new URL(mobile.url()).pathname, "/demo");
+  const reviewer = await browser.newContext();
+  try {
+    const shared = await reviewer.newPage();
+    await shared.goto(mobile.url());
+    await shared.getByRole("button", { name: "Room 101 · Ready", exact: true }).waitFor();
+    await shared.goto(origin + "/login");
+    await shared.getByRole("button", { name: "Profile", exact: true }).click();
+    await shared.getByRole("button", { name: "Sign out", exact: true }).click();
+    await shared.getByRole("heading", { name: "Welcome back." }).waitFor();
+    assert.equal(new URL(shared.url()).pathname, "/login");
+  } finally {
+    await reviewer.close();
+  }
+  console.log("PASS demo URL can be shared without a session, and sign-out opens staff login");
   for (const width of [320, 390, 768, 1280]) {
     await mobile.setViewportSize({ width, height: 844 });
     const bounds = await mobile.evaluate(() => ({

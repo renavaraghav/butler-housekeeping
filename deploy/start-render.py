@@ -16,6 +16,7 @@ def main():
         raise SystemExit("Missing Render configuration: " + ", ".join(missing))
     os.environ["BUTLER_AI_PROVIDER"] = "workers_ai"
     os.environ["BUTLER_SECURE_COOKIE"] = "1"
+    os.environ["BUTLER_PUBLIC_DEMO"] = "1"
     uvicorn.run("backend.main:app", host="0.0.0.0", port=int(os.environ.get("PORT", "10000")),
                 proxy_headers=True)
 

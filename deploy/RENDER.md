@@ -13,7 +13,7 @@ Set the following in the Render service's environment.
 | `BUTLER_CLOUDFLARE_API_TOKEN` | Account-scoped token for Workers AI |
 | `BUTLER_DEMO_PASSWORD` | A new random password for the fictional manager account |
 
-The startup command uses PostgreSQL, secure cookies and Cloudflare Workers AI. It listens on Render's assigned port. Use `/api/health` for the health check. Open `/demo` to access the fictional hotel without a password. Workers AI must be on the [free plan](https://developers.cloudflare.com/workers-ai/platform/pricing/) to enforce the free quota. Provider errors and exhausted quota go to manual review and preserve the guest's original message.
+The startup command uses PostgreSQL, secure cookies and Cloudflare Workers AI. It listens on Render's assigned port. Use `/api/health` for the health check. The public homepage opens `/demo`, the shareable address for the fictional hotel. Staff can sign in at `/login`. Workers AI must be on the [free plan](https://developers.cloudflare.com/workers-ai/platform/pricing/) to enforce the free quota. Provider errors and exhausted quota go to manual review and preserve the guest's original message.
 
 Deploy with a fresh demo database. Before sharing the link, run `python scripts/check-render.py https://your-service.onrender.com` with only fictional test data. It verifies demo access, AI processing in all eight languages, the assignment example and manual review. Check the room and booking flows in the phone layout and verify that a service restart preserves the data. The first visit after idle can take around one minute.
 

@@ -226,7 +226,7 @@ export default function Guest() {
           </p>
         )}
         {!token && (
-          <a href="/" className="text-btn guest-link">
+          <a href="/login" className="text-btn guest-link">
             {t("Hotel staff login")}
           </a>
         )}

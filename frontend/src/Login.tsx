@@ -5,7 +5,11 @@ import { Brand, LanguageSelect } from "./ui";
 import { clickSound } from "./sounds";
 import { api, errorText, type Workspace } from "./data";
 
-export function Login({ enter }: { enter: (workspace: Workspace) => void }) {
+export function Login({
+  enter,
+}: {
+  enter: (workspace: Workspace, demo: boolean) => void;
+}) {
   const { t } = useTranslation();
   const [show, setShow] = useState(false),
     [busy, setBusy] = useState(false),
@@ -19,7 +23,7 @@ export function Login({ enter }: { enter: (workspace: Workspace) => void }) {
     setError("");
     try {
       await api(event ? "/auth/login" : "/auth/demo", fields);
-      enter(await api<Workspace>("/workspace"));
+      enter(await api<Workspace>("/workspace"), !event);
     } catch (e) {
       setError(errorText(e));
     } finally {

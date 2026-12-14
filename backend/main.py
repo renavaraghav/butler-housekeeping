@@ -7,7 +7,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Literal
 
 from fastapi import BackgroundTasks, Cookie, Depends, FastAPI, HTTPException, Request, Response
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import delete, or_, select
@@ -611,8 +611,15 @@ if dist.is_dir():
     from fastapi.responses import FileResponse
 
     @app.get("/guest", include_in_schema=False)
+    @app.get("/login", include_in_schema=False)
+    @app.get("/demo/", include_in_schema=False)
     @app.get("/demo", include_in_schema=False)
     def demo_page():
         return FileResponse(dist / "index.html")
+
+    if os.getenv("BUTLER_PUBLIC_DEMO") == "1":
+        @app.get("/", include_in_schema=False)
+        def public_entry():
+            return RedirectResponse("/demo", status_code=302, headers={"Cache-Control": "no-store"})
 
     app.mount("/", StaticFiles(directory=dist, html=True), name="frontend")
