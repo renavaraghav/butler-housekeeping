@@ -1,0 +1,68 @@
+{
+  "towel": {
+    "example": "Please bring extra towels.",
+    "type": "request",
+    "team": "Housekeeping",
+    "priority": "normal"
+  },
+  "water": {
+    "example": "Please send bottled water.",
+    "type": "request",
+    "team": "Housekeeping",
+    "priority": "normal"
+  },
+  "pillow": {
+    "example": "May I have extra pillows?",
+    "type": "request",
+    "team": "Housekeeping",
+    "priority": "normal"
+  },
+  "skip": {
+    "example": "Please skip cleaning today.",
+    "type": "note",
+    "team": "Housekeeping",
+    "priority": "normal"
+  },
+  "noise": {
+    "example": "The AC is making a strange noise.",
+    "type": "complaint",
+    "team": "Maintenance",
+    "priority": "normal"
+  },
+  "cooling": {
+    "example": "My air conditioner isn't cooling.",
+    "type": "complaint",
+    "team": "Maintenance",
+    "priority": "normal"
+  },
+  "clean": {
+    "example": "Please clean my room.",
+    "type": "cleaning",
+    "team": "Housekeeping",
+    "priority": "normal"
+  },
+  "leak": {
+    "example": "The bathroom tap is leaking.",
+    "type": "complaint",
+    "team": "Maintenance",
+    "priority": "normal"
+  },
+  "shampoo": {
+    "example": "Please bring shampoo.",
+    "type": "request",
+    "team": "Housekeeping",
+    "priority": "normal"
+  },
+  "soap": {
+    "example": "Please bring extra soap.",
+    "type": "request",
+    "team": "Housekeeping",
+    "priority": "normal"
+  },
+  "sheets": {
+    "example": "Can I have fresh bed sheets?",
+    "type": "request",
+    "team": "Housekeeping",
+    "priority": "normal"
+  }
+}
