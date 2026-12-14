@@ -201,5 +201,5 @@ For a Linux VM, mount persistent storage at `BUTLER_DB_PATH`. To use Render Free
 
 ## AI tools used
 
-Codex assisted with implementation, localization, tests, prompt iteration and debugging. ImageGen created a hotel illustration for an earlier design. The current interface uses CSS and Lucide icons to adapt the supplied design reference. The WAV assets were synthesized locally. Runtime classification uses Qwen. Language and browser tests were used to correct observed extraction failures and verify the connected workflows.
+chatgpt,Claude,Antigravity,Copilotassisted with implementation, localization, tests, prompt iteration and debugging. ImageGen created a hotel illustration for an earlier design. The current interface uses CSS and Lucide icons to adapt the supplied design reference. The WAV assets were synthesized locally. Runtime classification uses Qwen. Language and browser tests were used to correct observed extraction failures and verify the connected workflows.
 
