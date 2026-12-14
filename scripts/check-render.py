@@ -109,7 +109,7 @@ def verify(url):
         assert review["ai_processing_status"] == "review"
         assert any(r["id"] == review["id"] for r in client.get("/api/reviews").raise_for_status().json())
         manual = {"room_id": room_id, "type": "request", "title": "Provide water",
-                  "description": "Bring water to room 102.", "assigned_to": "Housekeeping"}
+                  "description": "Bring water to room 102.", "priority": "normal", "assigned_to": "Housekeeping"}
         reviewed = client.post(f"/api/reviews/{review['id']}", json={"items": [manual]}).raise_for_status().json()
         assert reviewed["ai_processing_status"] == "reviewed"
         print("PASS: assignment message split and manual review", flush=True)
