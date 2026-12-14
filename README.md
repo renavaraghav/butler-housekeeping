@@ -2,7 +2,34 @@
 
 A mobile-first housekeeping workspace for **The Marigold Hotel**, built for the Butler AI Engineering Internship Home Exercise.
 
-Open [the local demo](http://127.0.0.1:5173/demo) to enter the lobby immediately. The [staff login](http://127.0.0.1:5173/) also has an **Enter Demo** button. API documentation is available at [localhost port 8000](http://127.0.0.1:8000/docs).
+**[Open the live demo](https://butler-housekeeping-xypz.onrender.com/demo)** · [Try the guest help agent](https://butler-housekeeping-xypz.onrender.com/guest) · [Watch the 1-minute walkthrough](demo/Butler-local-demo.mp4)
+
+The live demo opens with one click and uses a fictional hotel. The first visit may take a moment while Render wakes up.
+
+<table>
+  <tr>
+    <th scope="col">Laptop · Housekeeping lobby</th>
+    <th scope="col">Phone · Room board</th>
+  </tr>
+  <tr>
+    <td><a href="demo/live-laptop.png"><img src="demo/live-laptop.png" width="630" alt="Butler on a laptop showing the Marigold Hotel lobby, housekeeping summaries and staff navigation"></a></td>
+    <td><a href="demo/live-phone.png"><img src="demo/live-phone.png" width="182" alt="Butler on a phone showing the room board grouped by dirty, ready and occupied status"></a></td>
+  </tr>
+</table>
+
+[Exercise checklist](#exercise-checklist) · [Run locally](#run-locally) · [Tests](#tests-and-demo-recording) · [Submission note](SUBMISSION-NOTE.md)
+
+## Exercise checklist
+
+| Requirement | Where to try it |
+| --- | --- |
+| Ten rooms grouped by Occupied, Dirty and Ready | Open **Rooms**. The board includes 101, 102 and 103. Switch to **By floor** to browse the floor layout. |
+| Room details, cleaner assignment and checkout | Open an occupied room. Choose a cleaner and check the guest out. The API makes the room dirty and creates one cleaning task. |
+| Complete cleaning and make a room ready | Open a dirty room and select **Mark as cleaned**, or complete its turnover task. |
+| Guest AI and manual review | In **Butler AI**, select room 102 and ask for extra towels and to skip cleaning. Check the request and note on the board. Send an unclear message to try **Manual review**. |
+| Booking update stretch goals | [Run the sample events](#booking-review-and-updates) to verify duplicate and late updates. Today's arrivals are prioritized on the cleaning board. |
+
+For local testing, open [the local demo](http://127.0.0.1:5173/demo), [staff login](http://127.0.0.1:5173/), or [API documentation](http://127.0.0.1:8000/docs).
 
 ### Guest access and staff notifications
 
