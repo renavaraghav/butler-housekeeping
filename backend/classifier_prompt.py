@@ -1,8 +1,13 @@
 """Few-shot extraction instructions shared by the local and hosted providers."""
 
 
-def build_prompt(language_name: str) -> str:
-    return f"""Translate the entire guest message faithfully into {language_name} in translated_message.
+def build_prompt(language_name: str, *, translate_full_text: bool = True) -> str:
+    first_instruction = (
+        f"Translate the entire guest message faithfully into {language_name} in translated_message."
+        if translate_full_text else
+        "Set translated_message to an empty string. Use brief titles and one concise description per item."
+    )
+    return f"""{first_instruction}
 Preserve quantities, dates, room numbers and negation. Then extract each distinct issue into a separate item.
 The items' titles and descriptions must also be in {language_name}. Keep schema enum values unchanged.
 Use only the explicitly stated room. Apply that room to following clauses until another room is named.

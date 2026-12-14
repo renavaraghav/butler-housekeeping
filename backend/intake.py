@@ -91,7 +91,7 @@ def structured(prompt, message, schema):
         client = OpenAI(base_url=f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1",
                         api_key=api_token, timeout=30, max_retries=0)
         model = WORKERS_AI_MODEL
-        options = {"reasoning_effort": "low", "store": False}
+        options = {"reasoning_effort": "low", "chat_template_kwargs": {"enable_thinking": False}, "store": False}
         token_limit = {"max_completion_tokens": 1800}
     elif provider == "openai":
         client = OpenAI(timeout=45, max_retries=0)
@@ -192,7 +192,7 @@ def classify(message, language, rooms, selected_room=None, *, hotel_id=None):
     if provider == "local":
         return list(local_multilingual(hotel_id, os.getenv("BUTLER_LOCAL_MODEL", "butler-local"),
                                        message, language, frozenset(numbers)))
-    return full_items(message, language, numbers)
+    return full_items(message, language, numbers, translate_full_text=provider != "workers_ai")
 
 
 @lru_cache(maxsize=64)
@@ -201,8 +201,9 @@ def local_multilingual(hotel_id, model, message, language, numbers):
     return tuple(full_items(message, language, numbers))
 
 
-def full_items(message, language, numbers):
-    result = structured(build_prompt(LANGUAGES[language]), message, Classification)
+def full_items(message, language, numbers, *, translate_full_text=True):
+    prompt = build_prompt(LANGUAGES[language], translate_full_text=translate_full_text)
+    result = structured(prompt, message, Classification)
     if result.needs_review or not 1 <= len(result.items) <= 16:
         raise ValueError("Manual review required")
     if {item.room_number for item in result.items} != numbers:

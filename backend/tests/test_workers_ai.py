@@ -53,6 +53,8 @@ def test_workers_ai_structured_task_in_each_language(client, workers_ai, lang, t
     body = json.loads(sent.content)
     assert body["model"] == intake.WORKERS_AI_MODEL
     assert body["response_format"]["type"] == "json_schema"
+    assert body["chat_template_kwargs"] == {"enable_thinking": False}
+    assert "Set translated_message to an empty string" in body["messages"][0]["content"]
     assert body["store"] is False
 
 
